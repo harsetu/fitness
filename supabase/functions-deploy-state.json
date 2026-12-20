@@ -1,0 +1,17 @@
+{
+  "projectId": "73775964",
+  "functions": {
+    "create-customer": {
+      "hasChanged": false,
+      "hash": "a86c2c36a240c76b642460d7adfdbc945e9a1b96f8a6d32d040941c5c7350ca1"
+    },
+    "drive-file": {
+      "hasChanged": false,
+      "hash": "7a6ade60f4b1331c6eb12bd8331ec4d97e97837b002c5dcd3afba978e2b27f40"
+    },
+    "drive-upload": {
+      "hasChanged": false,
+      "hash": "dc77d0170a74f38bccc6da28c5645ee8176ccafdcaefd0b4c82e0687fe2c2766"
+    }
+  }
+}

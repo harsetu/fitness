@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-bg text-ink font-body antialiased;
+}
+
+/* White cards need a soft shadow to stand out from the off-white page. */
+.rounded-card.bg-card {
+  box-shadow: 0 1px 2px rgb(20 22 16 / 0.06), 0 10px 30px rgb(20 22 16 / 0.06);
+}

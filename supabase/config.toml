@@ -1,0 +1,10 @@
+# Supabase edge function configuration
+
+[functions.create-customer]
+verify_jwt = true
+
+[functions.drive-upload]
+verify_jwt = true
+
+[functions.drive-file]
+verify_jwt = true

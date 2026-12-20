@@ -18,23 +18,14 @@ function Stars({ rating }: { rating: number }) {
 
 export default function TestimonialsSection() {
   const dbRows = useTestimonials();
-  const items = dbRows?.length
-    ? dbRows.map((r) => ({
-        rating: r.rating,
-        text: r.text,
-        name: r.name,
-        result: r.result ?? '',
-      }))
-    : testimonials.items;
-  const videoTestimonial = dbRows?.find((r) => r.video_url)
-    ? {
-        youtubeId:
-          dbRows.find((r) => r.video_url)!.video_url?.split(/(?:v=|youtu\.be\/|shorts\/|embed\/)/)[1]?.split(/[?&]/)[0] ??
-          testimonials.videoTestimonial.youtubeId,
-        title: `${dbRows.find((r) => r.video_url)!.name}'s Transformation`,
-        quote: dbRows.find((r) => r.video_url)!.text,
-      }
-    : testimonials.videoTestimonial;
+  if (!dbRows?.length) return null;
+  const items = dbRows.map((r) => ({ rating: r.rating, text: r.text, name: r.name, result: r.result ?? '' }));
+  const withVideo = dbRows.find((r) => r.video_url);
+  const youtubeId = withVideo?.video_url?.split(/(?:v=|youtu\.be\/|shorts\/|embed\/)/)[1]?.split(/[?&]/)[0];
+  const videoTestimonial =
+    withVideo && youtubeId
+      ? { youtubeId, title: `${withVideo.name}'s Transformation`, quote: withVideo.text }
+      : null;
 
   return (
     <section id="testimonials" className="scroll-mt-24 mx-auto max-w-6xl px-4 sm:px-6">
@@ -56,26 +47,28 @@ export default function TestimonialsSection() {
           </div>
         ))}
 
-        <div className="flex flex-col overflow-hidden rounded-card bg-card sm:col-span-2 md:flex-row">
-          <div className="relative aspect-video w-full shrink-0 md:aspect-auto md:w-1/2">
-            <iframe
-              src={`https://www.youtube.com/embed/${videoTestimonial.youtubeId}`}
-              title={videoTestimonial.title}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              className="absolute inset-0 h-full w-full"
-            />
+        {videoTestimonial && (
+          <div className="flex flex-col overflow-hidden rounded-card bg-card sm:col-span-2 md:flex-row">
+            <div className="relative aspect-video w-full shrink-0 md:aspect-auto md:w-1/2">
+              <iframe
+                src={`https://www.youtube.com/embed/${videoTestimonial.youtubeId}`}
+                title={videoTestimonial.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="absolute inset-0 h-full w-full"
+              />
+            </div>
+            <div className="flex flex-1 flex-col justify-center gap-3 p-6 sm:p-8">
+              <span className="w-fit rounded-full bg-lime/10 px-3 py-1 text-xs font-medium text-accent">
+                Video Testimonial
+              </span>
+              <h3 className="font-display text-xl font-bold text-ink sm:text-2xl">
+                {videoTestimonial.title}
+              </h3>
+              <p className="text-sm leading-[150%] text-muted">"{videoTestimonial.quote}"</p>
+            </div>
           </div>
-          <div className="flex flex-1 flex-col justify-center gap-3 p-6 sm:p-8">
-            <span className="w-fit rounded-full bg-lime/10 px-3 py-1 text-xs font-medium text-accent">
-              Video Testimonial
-            </span>
-            <h3 className="font-display text-xl font-bold text-ink sm:text-2xl">
-              {videoTestimonial.title}
-            </h3>
-            <p className="text-sm leading-[150%] text-muted">"{videoTestimonial.quote}"</p>
-          </div>
-        </div>
+        )}
       </div>
     </section>
   );

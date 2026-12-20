@@ -1,5 +1,5 @@
 import { Instagram, Youtube, Mail, Phone, MapPin } from 'lucide-react';
-import { footer, site } from '@/content/siteContent';
+import { footer, site, social } from '@/content/siteContent';
 import { useSiteSettings } from '@/lib/contentHooks';
 
 export default function Footer() {
@@ -7,8 +7,8 @@ export default function Footer() {
   const phone = settings?.phone || footer.phone;
   const email = settings?.email || footer.email;
   const city = settings?.city || footer.city;
-  const ytUrl = settings?.youtube_url || 'https://youtube.com';
-  const igUrl = settings?.instagram_url || 'https://instagram.com';
+  const ytUrl = settings?.youtube_url || social.youtube.url;
+  const igUrl = settings?.instagram_url || social.instagram.url;
 
   return (
     <footer className="mt-24 border-t border-black/5">
@@ -16,15 +16,19 @@ export default function Footer() {
         <div className="flex flex-col gap-3">
           <span className="font-display text-lg font-bold tracking-tight text-ink">{site.brand}</span>
           <div className="flex flex-col gap-1.5 text-sm text-muted">
-            <span className="inline-flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-accent" /> {city}
-            </span>
+            {city && (
+              <span className="inline-flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-accent" /> {city}
+              </span>
+            )}
             <a href={`tel:${phone.replace(/[^+\d]/g, '')}`} className="inline-flex items-center gap-2 transition-colors hover:text-accent">
               <Phone className="h-4 w-4 text-accent" /> {phone}
             </a>
-            <a href={`mailto:${email}`} className="inline-flex items-center gap-2 transition-colors hover:text-accent">
-              <Mail className="h-4 w-4 text-accent" /> {email}
-            </a>
+            {email && (
+              <a href={`mailto:${email}`} className="inline-flex items-center gap-2 transition-colors hover:text-accent">
+                <Mail className="h-4 w-4 text-accent" /> {email}
+              </a>
+            )}
           </div>
         </div>
 

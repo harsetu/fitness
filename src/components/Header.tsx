@@ -3,10 +3,13 @@ import { Link } from 'react-router-dom';
 import { Menu, X, LayoutDashboard, Shield } from 'lucide-react';
 import { site } from '@/content/siteContent';
 import { useAuth } from '@/lib/authContext';
+import { useTestimonials } from '@/lib/contentHooks';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const { user, signOut, isAdmin } = useAuth();
+  const testimonialRows = useTestimonials();
+  const nav = site.nav.filter((item) => item.href !== '/#testimonials' || !!testimonialRows?.length);
 
   return (
     <header className="sticky top-0 z-50 bg-bg/90 backdrop-blur border-b border-black/5">
@@ -16,7 +19,7 @@ export default function Header() {
         </Link>
 
         <nav className="hidden items-center gap-7 md:flex">
-          {site.nav.map((item) => (
+          {nav.map((item) => (
             <Link key={item.href} to={item.href} className="text-muted transition-colors hover:text-accent">
               {item.label}
             </Link>
@@ -79,7 +82,7 @@ export default function Header() {
       {open && (
         <div className="border-t border-black/5 px-4 pb-6 pt-2 md:hidden">
           <nav className="flex flex-col gap-1">
-            {site.nav.map((item) => (
+            {nav.map((item) => (
               <Link
                 key={item.href}
                 to={item.href}

@@ -2,6 +2,8 @@ import { videos } from '@/content/siteContent';
 import { SectionHeading } from '@/components/ServicesSection';
 
 export default function VideosSection() {
+  if (videos.items.length === 0) return null;
+
   return (
     <section id="videos" className="scroll-mt-24 mx-auto max-w-6xl px-4 sm:px-6">
       <SectionHeading title={videos.heading} subtitle={videos.subheading} />

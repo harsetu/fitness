@@ -33,9 +33,15 @@ export default function ServicesSection() {
               <h3 className="font-display text-xl font-bold text-ink">{item.title}</h3>
               <p className="mt-2 flex-1 text-sm leading-[150%] text-muted">{item.description}</p>
               <div className="mt-6 font-display text-2xl font-bold text-accent">
-                {item.currency}
-                {Number(prices[item.id] ?? item.price).toLocaleString("en-IN")}
-                <span className="text-sm font-medium text-muted"> {item.period}</span>
+                {prices[item.id] != null ? (
+                  <>
+                    {item.currency}
+                    {Number(prices[item.id]).toLocaleString('en-IN')}
+                    <span className="text-sm font-medium text-muted"> {item.period}</span>
+                  </>
+                ) : (
+                  <span className="text-base">{services.priceFallback}</span>
+                )}
               </div>
               <Link
                 to="/#contact"

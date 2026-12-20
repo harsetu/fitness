@@ -4,9 +4,8 @@ import { SectionHeading } from '@/components/ServicesSection';
 
 export default function TransformationsSection() {
   const dbRows = useTransformations();
-  const pairs = dbRows?.length
-    ? dbRows.map((r) => ({ label: r.caption ?? '', beforeUrl: r.before_url, afterUrl: r.after_url }))
-    : transformations.pairs;
+  if (!dbRows?.length) return null;
+  const pairs = dbRows.map((r) => ({ label: r.caption ?? '', beforeUrl: r.before_url, afterUrl: r.after_url }));
 
   return (
     <section id="transformations" className="mx-auto max-w-6xl px-4 sm:px-6">

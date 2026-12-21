@@ -120,7 +120,7 @@ export default function AddCustomerModal({
           </div>
         </div>
         {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
-        <button type="submit" disabled={saving} className="mt-5 w-full rounded-full bg-lime px-4 py-3 text-sm font-semibold text-onlime disabled:opacity-50">
+        <button type="submit" disabled={saving} className="mt-5 w-full rounded-full bg-brand px-4 py-3 text-sm font-semibold text-onbrand disabled:opacity-50">
           {saving ? 'Creating...' : 'Create Customer'}
         </button>
       </form>

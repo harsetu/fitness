@@ -119,7 +119,7 @@ export default function ContactSection() {
             <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row">
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-lime px-8 py-3.5 text-sm font-semibold text-onlime transition-transform hover:scale-[1.03]"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-8 py-3.5 text-sm font-semibold text-onbrand transition-transform hover:scale-[1.03]"
               >
                 <Send className="h-4 w-4" />
                 {f.submitLabel}

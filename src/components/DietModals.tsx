@@ -173,7 +173,7 @@ export function FoodPicker({ meal, logDate, ownerId, onClose, onSaved }: FoodPic
               />
             </div>
             {preview && (
-              <div className="grid grid-cols-4 gap-2 rounded-2xl bg-lime/10 p-3 text-center">
+              <div className="grid grid-cols-4 gap-2 rounded-2xl bg-brand/10 p-3 text-center">
                 <div>
                   <p className="font-display text-sm font-bold text-accent">{preview.calories}</p>
                   <p className="text-[10px] text-muted">kcal</p>
@@ -202,7 +202,7 @@ export function FoodPicker({ meal, logDate, ownerId, onClose, onSaved }: FoodPic
               <button
                 onClick={save}
                 disabled={saving}
-                className="flex-1 rounded-full bg-lime px-4 py-2.5 text-sm font-semibold text-onlime disabled:opacity-50"
+                className="flex-1 rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-onbrand disabled:opacity-50"
               >
                 {saving ? 'Saving...' : 'Add'}
               </button>
@@ -229,7 +229,7 @@ export function FoodPicker({ meal, logDate, ownerId, onClose, onSaved }: FoodPic
               <button onClick={() => setCustomMode(false)} className="flex-1 rounded-full border border-black/15 px-4 py-2.5 text-sm font-medium text-ink">
                 Back
               </button>
-              <button onClick={save} disabled={saving} className="flex-1 rounded-full bg-lime px-4 py-2.5 text-sm font-semibold text-onlime disabled:opacity-50">
+              <button onClick={save} disabled={saving} className="flex-1 rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-onbrand disabled:opacity-50">
                 {saving ? 'Saving...' : 'Add'}
               </button>
             </div>
@@ -323,7 +323,7 @@ export function EditLogModal({ log, ownerId, onClose, onSaved }: EditModalProps)
             <button onClick={onClose} className="flex-1 rounded-full border border-black/15 px-4 py-2.5 text-sm font-medium text-ink">
               Cancel
             </button>
-            <button onClick={save} disabled={saving} className="flex-1 rounded-full bg-lime px-4 py-2.5 text-sm font-semibold text-onlime disabled:opacity-50">
+            <button onClick={save} disabled={saving} className="flex-1 rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-onbrand disabled:opacity-50">
               {saving ? 'Saving...' : 'Save'}
             </button>
           </div>

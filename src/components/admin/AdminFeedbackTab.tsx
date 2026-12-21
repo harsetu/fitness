@@ -68,7 +68,7 @@ export default function AdminFeedbackTab({ customerId }: { customerId: string })
           <button
             type="submit"
             disabled={saving || !message.trim()}
-            className="inline-flex w-fit items-center gap-2 rounded-full bg-lime px-6 py-2.5 text-sm font-semibold text-onlime transition-transform hover:scale-[1.03] disabled:opacity-50"
+            className="inline-flex w-fit items-center gap-2 rounded-full bg-brand px-6 py-2.5 text-sm font-semibold text-onbrand transition-transform hover:scale-[1.03] disabled:opacity-50"
           >
             <Send className="h-4 w-4" />
             {saving ? 'Sending...' : 'Send Feedback'}

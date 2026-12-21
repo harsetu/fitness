@@ -35,7 +35,7 @@ export default function AdminTransformationsPage() {
         <h1 className="font-display text-3xl font-bold tracking-tight text-ink">Transformations</h1>
         <button
           onClick={() => setShowAdd(true)}
-          className="inline-flex items-center gap-2 rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-onlime transition-transform hover:scale-[1.03]"
+          className="inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-onbrand transition-transform hover:scale-[1.03]"
         >
           <Plus className="h-4 w-4" /> Add
         </button>
@@ -146,7 +146,7 @@ function TransformationModal({
           <button type="button" onClick={onClose} className="flex-1 rounded-full border border-black/15 px-4 py-2.5 text-sm font-medium text-ink">
             Cancel
           </button>
-          <button type="submit" disabled={saving} className="flex-1 rounded-full bg-lime px-4 py-2.5 text-sm font-semibold text-onlime disabled:opacity-50">
+          <button type="submit" disabled={saving} className="flex-1 rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-onbrand disabled:opacity-50">
             {saving ? 'Saving...' : 'Save'}
           </button>
         </div>

@@ -29,9 +29,15 @@ export default function FaqSection() {
                   }`}
                 />
               </button>
-              {isOpen && (
-                <p className="px-5 pb-5 text-sm leading-[150%] text-muted sm:px-6">{item.answer}</p>
-              )}
+              <div
+                className={`grid transition-all duration-300 ${
+                  isOpen ? 'visible grid-rows-[1fr] opacity-100' : 'invisible grid-rows-[0fr] opacity-0'
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <p className="px-5 pb-5 text-sm leading-[150%] text-muted sm:px-6">{item.answer}</p>
+                </div>
+              </div>
             </div>
           );
         })}

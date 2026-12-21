@@ -40,7 +40,7 @@ export default function TestimonialsSection() {
             <p className="mt-4 flex-1 text-sm leading-[150%] text-ink/90">{t.text}</p>
             <div className="mt-6 flex items-center justify-between gap-4 border-t border-black/5 pt-4">
               <span className="text-sm font-semibold text-ink">{t.name}</span>
-              <span className="rounded-full bg-lime/10 px-3 py-1 text-xs font-medium text-accent">
+              <span className="rounded-full bg-brand/10 px-3 py-1 text-xs font-medium text-accent">
                 {t.result}
               </span>
             </div>
@@ -59,7 +59,7 @@ export default function TestimonialsSection() {
               />
             </div>
             <div className="flex flex-1 flex-col justify-center gap-3 p-6 sm:p-8">
-              <span className="w-fit rounded-full bg-lime/10 px-3 py-1 text-xs font-medium text-accent">
+              <span className="w-fit rounded-full bg-brand/10 px-3 py-1 text-xs font-medium text-accent">
                 Video Testimonial
               </span>
               <h3 className="font-display text-xl font-bold text-ink sm:text-2xl">

@@ -31,7 +31,7 @@ export default function Header() {
             <>
               <Link
                 to="/diet"
-                className="inline-flex items-center gap-2 rounded-full border border-accent px-5 py-2 text-sm font-semibold text-accent transition-colors hover:bg-lime hover:text-onlime"
+                className="inline-flex items-center gap-2 rounded-full border border-accent px-5 py-2 text-sm font-semibold text-accent transition-colors hover:bg-brand hover:text-onbrand"
               >
                 <LayoutDashboard className="h-4 w-4" />
                 My Diet
@@ -62,7 +62,7 @@ export default function Header() {
           )}
           <Link
             to="/#contact"
-            className="rounded-full bg-lime px-5 py-2 text-sm font-semibold text-onlime transition-transform hover:scale-[1.03]"
+            className="rounded-full bg-brand px-5 py-2 text-sm font-semibold text-onbrand transition-transform hover:scale-[1.03]"
           >
             {site.header.bookConsultation}
           </Link>
@@ -143,7 +143,7 @@ export default function Header() {
             <Link
               to="/#contact"
               onClick={() => setOpen(false)}
-              className="rounded-full bg-lime px-5 py-3 text-center text-sm font-semibold text-onlime"
+              className="rounded-full bg-brand px-5 py-3 text-center text-sm font-semibold text-onbrand"
             >
               {site.header.bookConsultation}
             </Link>

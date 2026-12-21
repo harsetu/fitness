@@ -25,9 +25,9 @@ export default function ServicesSection() {
           return (
             <div
               key={item.id}
-              className="flex flex-col rounded-card bg-card p-6 transition-transform hover:-translate-y-1 sm:p-7"
+              className="group flex flex-col rounded-card border-b-4 border-transparent bg-card p-6 transition-all duration-300 hover:-translate-y-2 hover:border-brand sm:p-7"
             >
-              <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-full bg-lime/10 text-accent">
+              <div className="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-full bg-brand text-onbrand transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110">
                 <Icon className="h-6 w-6" />
               </div>
               <h3 className="font-display text-xl font-bold text-ink">{item.title}</h3>
@@ -45,7 +45,7 @@ export default function ServicesSection() {
               </div>
               <Link
                 to="/#contact"
-                className="mt-5 inline-flex items-center justify-center rounded-full bg-lime px-6 py-3 text-sm font-semibold text-onlime transition-transform hover:scale-[1.03]"
+                className="mt-5 inline-flex items-center justify-center rounded-full bg-brand px-6 py-3 text-sm font-semibold text-onbrand transition-transform hover:scale-[1.03]"
               >
                 {services.enquireLabel}
               </Link>

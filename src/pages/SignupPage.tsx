@@ -82,7 +82,7 @@ export default function SignupPage() {
         <button
           type="submit"
           disabled={busy}
-          className="mt-2 rounded-full bg-lime px-6 py-3 text-sm font-semibold text-onlime transition-transform hover:scale-[1.03] disabled:opacity-50"
+          className="mt-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-onbrand transition-transform hover:scale-[1.03] disabled:opacity-50"
         >
           {busy ? 'Creating account...' : 'Create Account'}
         </button>

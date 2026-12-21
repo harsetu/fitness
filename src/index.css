@@ -10,7 +10,78 @@ body {
   @apply bg-bg text-ink font-body antialiased;
 }
 
-/* White cards need a soft shadow to stand out from the off-white page. */
+::selection {
+  background: #ffcc1f;
+  color: #17140f;
+}
+
+/* White cards need a soft shadow to stand out from the cream page. */
 .rounded-card.bg-card {
-  box-shadow: 0 1px 2px rgb(20 22 16 / 0.06), 0 10px 30px rgb(20 22 16 / 0.06);
+  box-shadow: 0 1px 2px rgb(23 20 15 / 0.06), 0 10px 30px rgb(23 20 15 / 0.07);
+}
+
+/* Brush-style highlight behind headline words. */
+.marker {
+  background: linear-gradient(104deg, transparent 0.5%, #ffcc1f 2.5%, #ffd84d 97%, transparent 99%) no-repeat left 85% / 0% 42%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: marker 0.8s 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.float {
+  animation: float 5s ease-in-out infinite;
+}
+
+.marquee {
+  animation: marquee 28s linear infinite;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes marker {
+  to { background-size: 100% 42%; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(22px); }
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up,
+  .float,
+  .marquee {
+    animation: none;
+  }
+
+  .marker {
+    animation: none;
+    background-size: 100% 42%;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

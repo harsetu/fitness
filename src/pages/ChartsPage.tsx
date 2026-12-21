@@ -20,15 +20,15 @@ import type { DietLog } from '@/lib/dietTypes';
 import { totalsOf, addDaysISO, formatDate, todayISO } from '@/lib/dietUtils';
 import DietNav from '@/components/DietNav';
 
-const LIME = '#5F8700';
-const GRID = '#E1E4D7';
-const MUTED = '#5C6054';
+const LIME = '#B07D00';
+const GRID = '#EBE4D3';
+const MUTED = '#645E52';
 
 const tooltipStyle = {
   backgroundColor: '#FFFFFF',
   border: '1px solid rgba(0,0,0,0.1)',
   borderRadius: '12px',
-  color: '#141610',
+  color: '#17140F',
   fontSize: '12px',
 };
 
@@ -94,7 +94,7 @@ export default function ChartsPage() {
     ].filter((d) => d.value > 0);
   }, [selectedDay, logs]);
 
-  const PIE_COLORS = [LIME, '#0284C7', '#D97706'];
+  const PIE_COLORS = [LIME, '#0284C7', '#7C3AED'];
   const today = todayISO();
 
   return (
@@ -107,7 +107,7 @@ export default function ChartsPage() {
               key={r}
               onClick={() => setRangeDays(r)}
               className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
-                rangeDays === r ? 'bg-lime text-onlime' : 'text-muted hover:text-ink'
+                rangeDays === r ? 'bg-brand text-onbrand' : 'text-muted hover:text-ink'
               }`}
             >
               Last {r} days
@@ -230,7 +230,7 @@ export default function ChartsPage() {
               </div>
               <div className="mt-6 h-2 overflow-hidden rounded-full bg-black/10">
                 <div
-                  className="h-full rounded-full bg-lime transition-all duration-500"
+                  className="h-full rounded-full bg-brand transition-all duration-500"
                   style={{
                     width: `${Math.min(100, targets.daily_calorie_target > 0 ? (weeklyAvg / targets.daily_calorie_target) * 100 : 0)}%`,
                   }}

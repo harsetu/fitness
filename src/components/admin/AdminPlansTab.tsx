@@ -93,7 +93,7 @@ export default function AdminPlansTab({ customerId }: { customerId: string }) {
           <button
             onClick={() => fileRef.current?.click()}
             disabled={uploading}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-lime px-6 py-2.5 text-sm font-semibold text-onlime transition-transform hover:scale-[1.03] disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-2.5 text-sm font-semibold text-onbrand transition-transform hover:scale-[1.03] disabled:opacity-50"
           >
             <Upload className="h-4 w-4" />
             {uploading ? 'Uploading...' : 'Upload PDF'}

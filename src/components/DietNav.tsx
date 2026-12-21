@@ -19,7 +19,7 @@ export default function DietNav() {
           end
           className={({ isActive }) =>
             `shrink-0 rounded-full px-5 py-2 text-sm font-medium transition-colors ${
-              isActive ? 'bg-lime text-onlime' : 'text-muted hover:text-ink'
+              isActive ? 'bg-brand text-onbrand' : 'text-muted hover:text-ink'
             }`
           }
         >

@@ -123,7 +123,7 @@ export default function DietHistoryPage() {
                 onClick={() => setSelected(iso)}
                 className={`relative flex aspect-square flex-col items-center justify-center rounded-xl text-xs transition-colors ${
                   isSelected
-                    ? 'bg-lime font-bold text-onlime'
+                    ? 'bg-brand font-bold text-onbrand'
                     : isToday
                       ? 'border border-accent/60 text-ink'
                       : cal > 0
@@ -135,7 +135,7 @@ export default function DietHistoryPage() {
                 {cal > 0 && !isSelected && (
                   <span
                     className="mt-0.5 h-1 w-4 rounded-full"
-                    style={{ backgroundColor: pct >= 1 ? '#DC2626' : '#5F8700' }}
+                    style={{ backgroundColor: pct >= 1 ? '#DC2626' : '#B07D00' }}
                   />
                 )}
               </button>
@@ -144,7 +144,7 @@ export default function DietHistoryPage() {
         </div>
         <div className="mt-4 flex items-center justify-center gap-6 text-[11px] text-muted">
           <span className="flex items-center gap-1.5">
-            <span className="h-1.5 w-4 rounded-full bg-lime" /> logged & under target
+            <span className="h-1.5 w-4 rounded-full bg-brand" /> logged & under target
           </span>
           <span className="flex items-center gap-1.5">
             <span className="h-1.5 w-4 rounded-full bg-red-600" /> over target

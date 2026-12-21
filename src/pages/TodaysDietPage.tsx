@@ -93,7 +93,7 @@ export default function TodaysDietPage() {
             <span className="w-8 text-center font-display text-xl font-bold text-accent">{water}</span>
             <button
               onClick={() => setWaterCount(water + 1)}
-              className="h-9 w-9 rounded-full bg-lime text-lg font-bold text-onlime transition-transform hover:scale-105"
+              className="h-9 w-9 rounded-full bg-brand text-lg font-bold text-onbrand transition-transform hover:scale-105"
               aria-label="Add glass"
             >
               +
@@ -121,7 +121,7 @@ export default function TodaysDietPage() {
                   </div>
                   <button
                     onClick={() => setPickerMeal(meal)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-lime/10 px-4 py-2 text-xs font-semibold text-accent transition-colors hover:bg-lime/20"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-brand/10 px-4 py-2 text-xs font-semibold text-accent transition-colors hover:bg-brand/20"
                   >
                     <Plus className="h-3.5 w-3.5" /> Add food
                   </button>

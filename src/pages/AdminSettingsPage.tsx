@@ -85,7 +85,7 @@ export default function AdminSettingsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="mt-6 rounded-full bg-lime px-8 py-3 text-sm font-semibold text-onlime transition-transform hover:scale-[1.03] disabled:opacity-50"
+            className="mt-6 rounded-full bg-brand px-8 py-3 text-sm font-semibold text-onbrand transition-transform hover:scale-[1.03] disabled:opacity-50"
           >
             {saving ? 'Saving...' : 'Save Settings'}
           </button>

@@ -81,7 +81,7 @@ export default function VideosPage() {
                 key={c.id}
                 onClick={() => setActive(c.id)}
                 className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
-                  active === c.id ? 'bg-lime text-onlime' : 'bg-card text-muted hover:text-ink'
+                  active === c.id ? 'bg-brand text-onbrand' : 'bg-card text-muted hover:text-ink'
                 }`}
               >
                 {c.name}
@@ -122,8 +122,8 @@ export default function VideosPage() {
                         />
                       )}
                       <div className="absolute inset-0 flex items-center justify-center bg-black/40 transition-colors group-hover:bg-black/20">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-lime text-onlime">
-                          <Play className="ml-0.5 h-5 w-5 fill-onlime" />
+                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand text-onbrand">
+                          <Play className="ml-0.5 h-5 w-5 fill-onbrand" />
                         </div>
                       </div>
                       {v.duration != null && (

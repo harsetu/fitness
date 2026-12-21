@@ -4,13 +4,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: '#F5F6F0',
+        bg: '#FBF8F1',
         card: '#FFFFFF',
-        ink: '#141610',
-        muted: '#5C6054',
-        lime: '#C6F432',
-        onlime: '#141610',
-        accent: '#4A6B00',
+        ink: '#17140F',
+        muted: '#645E52',
+        brand: '#FFCC1F',
+        onbrand: '#17140F',
+        accent: '#855A00',
       },
       fontFamily: {
         display: ['"Space Grotesk"', 'sans-serif'],

@@ -136,7 +136,7 @@ export default function ProgressPage() {
           </div>
 
           <div className="mt-6 grid gap-6 lg:grid-cols-2">
-            <TrendChart title="Weight Over Time" data={weightData} color="#5F8700" unit="kg" />
+            <TrendChart title="Weight Over Time" data={weightData} color="#B07D00" unit="kg" />
             <TrendChart title="Waist Over Time" data={waistData} color="#0284C7" unit="cm" />
           </div>
 
@@ -186,7 +186,7 @@ export default function ProgressPage() {
             <button
               type="submit"
               disabled={saving}
-              className="mt-5 rounded-full bg-lime px-8 py-3 text-sm font-semibold text-onlime transition-transform hover:scale-[1.03] disabled:opacity-50"
+              className="mt-5 rounded-full bg-brand px-8 py-3 text-sm font-semibold text-onbrand transition-transform hover:scale-[1.03] disabled:opacity-50"
             >
               {saving ? 'Saving...' : 'Save Entry'}
             </button>

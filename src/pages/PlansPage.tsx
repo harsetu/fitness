@@ -100,7 +100,7 @@ export default function PlansPage() {
         <div className="mt-6 flex flex-col gap-8">
           {(
             [
-              { type: 'diet' as const, label: 'Diet Plans', Icon: Apple, accent: '#5F8700' },
+              { type: 'diet' as const, label: 'Diet Plans', Icon: Apple, accent: '#B07D00' },
               { type: 'workout' as const, label: 'Workout Plans', Icon: Dumbbell, accent: '#0284C7' },
             ]
           ).map(({ type, label, Icon, accent }) =>

@@ -87,7 +87,7 @@ export default function AdminCustomerDetailPage() {
             key={t.key}
             onClick={() => setTab(t.key)}
             className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-              tab === t.key ? 'bg-lime text-onlime' : 'text-muted hover:text-ink'
+              tab === t.key ? 'bg-brand text-onbrand' : 'text-muted hover:text-ink'
             }`}
           >
             {t.label}

@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from '@/components/Layout';
 import HomePage from '@/pages/HomePage';
 import PlaceholderPage from '@/pages/PlaceholderPage';
+import AdminReportsPage from '@/pages/AdminReportsPage';
 import AdminEnquiriesPage from '@/pages/AdminEnquiriesPage';
 import AdminTestimonialsPage from '@/pages/AdminTestimonialsPage';
 import AdminTransformationsPage from '@/pages/AdminTransformationsPage';
@@ -120,6 +121,14 @@ export default function App() {
               element={
                 <RequireAuth admin>
                   <AdminFoodsPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/admin/reports"
+              element={
+                <RequireAuth admin>
+                  <AdminReportsPage />
                 </RequireAuth>
               }
             />

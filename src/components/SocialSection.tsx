@@ -21,7 +21,7 @@ export default function SocialSection() {
             rel="noreferrer"
             className="group flex items-center gap-5 rounded-card bg-card p-6 transition-transform hover:-translate-y-1 sm:p-7"
           >
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-lime/10 text-accent">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-brand/25 text-accent">
               <Icon className="h-7 w-7" />
             </div>
             <div className="flex-1">

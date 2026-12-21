@@ -77,7 +77,7 @@ export default function AdminCustomersPage() {
         <h1 className="font-display text-3xl font-bold tracking-tight text-ink">Customers</h1>
         <button
           onClick={() => setShowAdd(true)}
-          className="inline-flex items-center gap-2 rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-onlime transition-transform hover:scale-[1.03]"
+          className="inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-onbrand transition-transform hover:scale-[1.03]"
         >
           <UserPlus className="h-4 w-4" /> Add Customer
         </button>
@@ -146,7 +146,7 @@ export default function AdminCustomersPage() {
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
                         c.plan_status === 'active'
-                          ? 'bg-lime/10 text-accent'
+                          ? 'bg-brand/25 text-accent'
                           : c.plan_status === 'expired'
                             ? 'bg-amber-600/10 text-amber-600'
                             : 'bg-black/10 text-muted'
@@ -252,7 +252,7 @@ function EditCustomerModal({
           <button type="button" onClick={onClose} className="flex-1 rounded-full border border-black/15 px-4 py-2.5 text-sm font-medium text-ink">
             Cancel
           </button>
-          <button type="submit" disabled={saving} className="flex-1 rounded-full bg-lime px-4 py-2.5 text-sm font-semibold text-onlime disabled:opacity-50">
+          <button type="submit" disabled={saving} className="flex-1 rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-onbrand disabled:opacity-50">
             {saving ? 'Saving...' : 'Save'}
           </button>
         </div>

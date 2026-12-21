@@ -24,7 +24,7 @@ export default function DayFeedback({ logDate }: { logDate: string }) {
   if (items.length === 0) return null;
 
   return (
-    <div className="rounded-card border border-accent/25 bg-lime/[0.06] p-5 sm:p-6">
+    <div className="rounded-card border border-accent/25 bg-brand/[0.06] p-5 sm:p-6">
       <div className="flex items-center gap-2">
         <MessageSquare className="h-5 w-5 text-accent" />
         <h2 className="font-display text-base font-bold text-ink">
@@ -61,7 +61,7 @@ export function LatestFeedback() {
   if (!latest) return null;
 
   return (
-    <div className="rounded-card border border-accent/25 bg-lime/[0.06] p-5 sm:p-6">
+    <div className="rounded-card border border-accent/25 bg-brand/[0.06] p-5 sm:p-6">
       <div className="flex items-center gap-2">
         <MessageSquare className="h-5 w-5 text-accent" />
         <h2 className="font-display text-base font-bold text-ink">Latest Trainer Feedback</h2>

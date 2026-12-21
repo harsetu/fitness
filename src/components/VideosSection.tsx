@@ -21,7 +21,7 @@ export default function VideosSection() {
             </div>
             <div className="flex items-start justify-between gap-3 p-5">
               <h3 className="font-display text-base font-semibold leading-snug text-ink">{video.title}</h3>
-              <span className="shrink-0 rounded-full bg-lime/10 px-3 py-1 text-xs font-medium text-accent">
+              <span className="shrink-0 rounded-full bg-brand/10 px-3 py-1 text-xs font-medium text-accent">
                 {video.category}
               </span>
             </div>

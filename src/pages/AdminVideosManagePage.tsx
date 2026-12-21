@@ -70,7 +70,7 @@ export default function AdminVideosManagePage() {
             <button
               onClick={() => setActive(null)}
               className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
-                active === null ? 'bg-lime text-onlime' : 'bg-card text-muted hover:text-ink'
+                active === null ? 'bg-brand text-onbrand' : 'bg-card text-muted hover:text-ink'
               }`}
             >
               All
@@ -80,7 +80,7 @@ export default function AdminVideosManagePage() {
                 key={c.id}
                 onClick={() => setActive(c.id)}
                 className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
-                  active === c.id ? 'bg-lime text-onlime' : 'bg-card text-muted hover:text-ink'
+                  active === c.id ? 'bg-brand text-onbrand' : 'bg-card text-muted hover:text-ink'
                 }`}
               >
                 {c.name}
@@ -100,7 +100,7 @@ export default function AdminVideosManagePage() {
             </h2>
             <button
               onClick={() => setShowAdd(true)}
-              className="inline-flex items-center gap-2 rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-onlime transition-transform hover:scale-[1.03]"
+              className="inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-onbrand transition-transform hover:scale-[1.03]"
             >
               <Plus className="h-4 w-4" /> Add Video
             </button>
@@ -334,7 +334,7 @@ function VideoModal({
             />
           </div>
           {uploadedFileId && (
-            <p className="rounded-2xl bg-lime/10 px-4 py-2 text-xs text-accent">
+            <p className="rounded-2xl bg-brand/10 px-4 py-2 text-xs text-accent">
               Saved to your Google Drive. Customers will stream it privately.
             </p>
           )}
@@ -373,7 +373,7 @@ function VideoModal({
           <button type="button" onClick={onClose} className="flex-1 rounded-full border border-black/15 px-4 py-2.5 text-sm font-medium text-ink">
             Cancel
           </button>
-          <button type="submit" disabled={saving || uploading} className="flex-1 rounded-full bg-lime px-4 py-2.5 text-sm font-semibold text-onlime disabled:opacity-50">
+          <button type="submit" disabled={saving || uploading} className="flex-1 rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-onbrand disabled:opacity-50">
             {saving ? 'Saving...' : 'Save'}
           </button>
         </div>
@@ -455,7 +455,7 @@ function CategoriesModal({
             <button
               type="submit"
               disabled={saving || !name.trim()}
-              className="rounded-full bg-lime px-4 py-2.5 text-sm font-semibold text-onlime disabled:opacity-50"
+              className="rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-onbrand disabled:opacity-50"
             >
               {saving ? 'Adding...' : 'Add Category'}
             </button>

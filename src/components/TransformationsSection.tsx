@@ -24,7 +24,7 @@ export default function TransformationsSection() {
                   />
                   <span
                     className={`absolute left-2 top-2 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                      key === 'beforeUrl' ? 'bg-black/70 text-white' : 'bg-lime text-onlime'
+                      key === 'beforeUrl' ? 'bg-black/70 text-white' : 'bg-brand text-onbrand'
                     }`}
                   >
                     {key === 'beforeUrl' ? 'Before' : 'After'}

@@ -8,13 +8,13 @@ function Ring({ value, max }: { value: number; max: number }) {
   return (
     <div className="relative h-32 w-32">
       <svg viewBox="0 0 128 128" className="h-full w-full -rotate-90">
-        <circle cx="64" cy="64" r={radius} fill="none" stroke="#E1E4D7" strokeWidth="10" />
+        <circle cx="64" cy="64" r={radius} fill="none" stroke="#EBE4D3" strokeWidth="10" />
         <circle
           cx="64"
           cy="64"
           r={radius}
           fill="none"
-          stroke={over ? '#DC2626' : '#5F8700'}
+          stroke={over ? '#DC2626' : '#B07D00'}
           strokeWidth="10"
           strokeLinecap="round"
           strokeDasharray={circumference}
@@ -69,7 +69,7 @@ export default function SummaryBar({ totals, targets }: { totals: MacroTotals; t
           label="Protein"
           value={totals.protein_g}
           target={targets.protein_target_g}
-          color="#5F8700"
+          color="#B07D00"
         />
         <MacroBar
           label="Carbs"
@@ -77,7 +77,7 @@ export default function SummaryBar({ totals, targets }: { totals: MacroTotals; t
           target={targets.carbs_target_g}
           color="#0284C7"
         />
-        <MacroBar label="Fat" value={totals.fat_g} target={targets.fat_target_g} color="#D97706" />
+        <MacroBar label="Fat" value={totals.fat_g} target={targets.fat_target_g} color="#7C3AED" />
       </div>
     </div>
   );

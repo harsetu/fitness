@@ -12,7 +12,9 @@ export const site = {
 };
 
 export const hero = {
-  tagline: "Transform your fitness journey.",
+  tagline: "Transform your",
+  taglineAccent: "fitness journey.",
+  badge: "Stronger women build a healthier tomorrow",
   intro:
     "Personalized strength and fitness coaching for women. Time-efficient, beginner-friendly training that fits your busy lifestyle.",
   primaryCta: "Book Free Consultation",
@@ -147,3 +149,26 @@ export const faq = {
     },
   ],
 };
+
+export const highlights = {
+  heading: "Prioritize yourself.",
+  headingAccent: "Build real strength.",
+  subheading: "Fitness that fits your busy lifestyle.",
+  items: [
+    { icon: "timer", title: "Time-efficient workouts", description: "Maximum results in minimum time." },
+    { icon: "posture", title: "Posture & back pain relief", description: "For long desk hours and household routines." },
+    { icon: "bone", title: "Fat loss & bone density", description: "Built around women's long-term health." },
+    { icon: "support", title: "Beginner-friendly", description: "Supportive, step-by-step guidance. No experience needed." },
+  ],
+};
+
+export const marqueeItems = [
+  "Home sessions",
+  "Gym personal training",
+  "Online strength training",
+  "Posture correction",
+  "Fat loss",
+  "Bone density",
+  "Stamina",
+  "Mental well-being",
+];

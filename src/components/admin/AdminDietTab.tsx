@@ -1,22 +1,11 @@
 import { useEffect, useState } from 'react';
-import {
-  BarChart,
-  Bar,
-  Cell,
-  ReferenceLine,
-  ResponsiveContainer,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-} from 'recharts';
 import { Plus, Pencil, Trash2, GlassWater } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import type { DietLog, MealType, DailyTargets, WaterLog } from '@/lib/dietTypes';
 import { MEAL_TYPES, MEAL_LABELS } from '@/lib/dietTypes';
-import { totalsOf, formatDate, addDaysISO, todayISO } from '@/lib/dietUtils';
+import { totalsOf, todayISO } from '@/lib/dietUtils';
 import { FoodPicker, EditLogModal } from '@/components/DietModals';
-
+import MonthlyDietReport from '@/components/admin/MonthlyDietReport';
 
 export default function AdminDietTab({ customerId, targets }: { customerId: string; targets: DailyTargets }) {
   const [logDate, setLogDate] = useState(todayISO());
@@ -24,32 +13,17 @@ export default function AdminDietTab({ customerId, targets }: { customerId: stri
   const [water, setWater] = useState(0);
   const [pickerMeal, setPickerMeal] = useState<MealType | null>(null);
   const [editing, setEditing] = useState<DietLog | null>(null);
-  const [history, setHistory] = useState<{ date: string; calories: number }[]>([]);
+  const [version, setVersion] = useState(0);
   const [loading, setLoading] = useState(true);
 
   const load = async () => {
     setLoading(true);
-    const [logsRes, waterRes, histRes] = await Promise.all([
+    const [logsRes, waterRes] = await Promise.all([
       supabase.from('diet_logs').select('*').eq('user_id', customerId).eq('log_date', logDate).order('created_at'),
       supabase.from('water_logs').select('*').eq('user_id', customerId).eq('log_date', logDate).maybeSingle(),
-      supabase
-        .from('diet_logs')
-        .select('log_date, calories')
-        .eq('user_id', customerId)
-        .gte('log_date', addDaysISO(todayISO(), -29)),
     ]);
     setLogs((logsRes.data as DietLog[]) ?? []);
     setWater((waterRes.data as WaterLog | null)?.glasses ?? 0);
-    const byDate = new Map<string, number>();
-    for (const l of (histRes.data as { log_date: string; calories: number }[]) ?? []) {
-      byDate.set(l.log_date, (byDate.get(l.log_date) ?? 0) + Number(l.calories));
-    }
-    const days: { date: string; calories: number }[] = [];
-    for (let i = 6; i >= 0; i--) {
-      const iso = addDaysISO(todayISO(), -i);
-      days.push({ date: iso, calories: Math.round(byDate.get(iso) ?? 0) });
-    }
-    setHistory(days);
     setLoading(false);
   };
 
@@ -62,9 +36,13 @@ export default function AdminDietTab({ customerId, targets }: { customerId: stri
   const deleteLog = async (id: string) => {
     setLogs((prev) => prev.filter((l) => l.id !== id));
     await supabase.from('diet_logs').delete().eq('id', id);
+    setVersion((v) => v + 1);
   };
 
-  const chartData = history.map((d) => ({ label: formatDate(d.date), calories: d.calories }));
+  const reload = () => {
+    load();
+    setVersion((v) => v + 1);
+  };
 
   return (
     <div className="flex flex-col gap-6">
@@ -103,7 +81,7 @@ export default function AdminDietTab({ customerId, targets }: { customerId: stri
                     <h3 className="font-display text-base font-bold text-ink">{MEAL_LABELS[meal]}</h3>
                     <button
                       onClick={() => setPickerMeal(meal)}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-lime/10 px-3.5 py-1.5 text-xs font-semibold text-accent transition-colors hover:bg-lime/20"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-brand/10 px-3.5 py-1.5 text-xs font-semibold text-accent transition-colors hover:bg-brand/20"
                     >
                       <Plus className="h-3.5 w-3.5" /> Add
                     </button>
@@ -151,36 +129,15 @@ export default function AdminDietTab({ customerId, targets }: { customerId: stri
         )}
       </div>
 
-      <div className="rounded-card bg-card p-5 sm:p-6">
-        <h2 className="mb-4 font-display text-lg font-bold text-ink">Calories vs Target (last 7 days)</h2>
-        <div className="h-56">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={chartData} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
-              <CartesianGrid stroke="#E1E4D7" strokeDasharray="3 3" vertical={false} />
-              <XAxis dataKey="label" tick={{ fill: '#5C6054', fontSize: 10 }} />
-              <YAxis tick={{ fill: '#5C6054', fontSize: 11 }} />
-              <Tooltip
-                contentStyle={{
-                  backgroundColor: '#FFFFFF',
-                  border: '1px solid rgba(0,0,0,0.1)',
-                  borderRadius: '12px',
-                  color: '#141610',
-                  fontSize: '12px',
-                }}
-              />
-              <ReferenceLine y={targets.daily_calorie_target} stroke="#5F8700" strokeDasharray="6 4" />
-              <Bar dataKey="calories" radius={[6, 6, 0, 0]} maxBarSize={36}>
-                {chartData.map((d, i) => (
-                  <Cell
-                    key={i}
-                    fill={d.calories > targets.daily_calorie_target ? '#DC2626' : '#5F8700'}
-                  />
-                ))}
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
+      <MonthlyDietReport
+        customerId={customerId}
+        targets={targets}
+        version={version}
+        onPickDay={(date) => {
+          setLogDate(date);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+      />
 
       {pickerMeal && (
         <FoodPicker
@@ -188,11 +145,11 @@ export default function AdminDietTab({ customerId, targets }: { customerId: stri
           logDate={logDate}
           ownerId={customerId}
           onClose={() => setPickerMeal(null)}
-          onSaved={load}
+          onSaved={reload}
         />
       )}
       {editing && (
-        <EditLogModal log={editing} ownerId={customerId} onClose={() => setEditing(null)} onSaved={load} />
+        <EditLogModal log={editing} ownerId={customerId} onClose={() => setEditing(null)} onSaved={reload} />
       )}
     </div>
   );

@@ -75,10 +75,10 @@ export function TrendChart({
         <div className="h-56">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={data} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
-              <CartesianGrid stroke="#E1E4D7" strokeDasharray="3 3" vertical={false} />
-              <XAxis dataKey="label" tick={{ fill: '#5C6054', fontSize: 10 }} />
+              <CartesianGrid stroke="#EBE4D3" strokeDasharray="3 3" vertical={false} />
+              <XAxis dataKey="label" tick={{ fill: '#645E52', fontSize: 10 }} />
               <YAxis
-                tick={{ fill: '#5C6054', fontSize: 11 }}
+                tick={{ fill: '#645E52', fontSize: 11 }}
                 domain={['auto', 'auto']}
                 tickFormatter={(v: number) => v.toFixed(0)}
               />
@@ -87,7 +87,7 @@ export function TrendChart({
                   backgroundColor: '#FFFFFF',
                   border: '1px solid rgba(0,0,0,0.1)',
                   borderRadius: '12px',
-                  color: '#141610',
+                  color: '#17140F',
                   fontSize: '12px',
                 }}
                 formatter={(value) => (value === null ? ['—', unit] : [`${value} ${unit}`, ''])}

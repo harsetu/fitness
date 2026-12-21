@@ -62,7 +62,7 @@ export default function AdminProgressTab({ customerId }: { customerId: string })
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <TrendChart title="Weight Over Time" data={weightData} color="#5F8700" unit="kg" />
+        <TrendChart title="Weight Over Time" data={weightData} color="#B07D00" unit="kg" />
         <TrendChart title="Waist Over Time" data={waistData} color="#0284C7" unit="cm" />
       </div>
 
